@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="هدية عيد ميلاد تفاعلية للدكتورة رغد">
+  <title>كل سنة وإنتِ أجمل يا رغد ✨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09080d;
+      --panel: rgba(24, 19, 27, .78);
+      --panel-strong: #17131b;
+      --ink: #fff9f0;
+      --muted: #b7aeb7;
+      --gold: #e6c77a;
+      --rose: #ee7892;
+      --line: rgba(230, 199, 122, .19);
+      --serif: "Amiri", "Noto Naskh Arabic", Georgia, serif;
+      --sans: "Cairo", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 9%, rgba(117, 34, 66, .22), transparent 34rem),
+        radial-gradient(ellipse at 92% 38%, rgba(119, 89, 39, .14), transparent 32rem),
+        linear-gradient(160deg, #09080d 5%, #100b13 58%, #09080d);
+      font: 400 16px/1.8 var(--sans);
+    }
+    button { font: inherit; }
+    a { color: inherit; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    ::selection { color: #160d12; background: var(--gold); }
+    .grain, #confetti {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    }
+    .grain { z-index: -1; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"); }
+    #confetti { z-index: 20; }
+    .gate {
+      position: fixed; inset: 0; z-index: 30; display: grid; place-items: center;
+      padding: 24px; text-align: center; background: #09080d;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .gate::before, .gate::after {
+      content: ""; position: absolute; width: min(74vw, 600px); aspect-ratio: 1;
+      border: 1px solid rgba(230,199,122,.1); border-radius: 50%; pointer-events: none;
+      animation: orbit 24s linear infinite;
+    }
+    .gate::after { width: min(58vw, 460px); animation-direction: reverse; border-style: dashed; opacity: .5; }
+    .gate.closed { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-inner { z-index: 1; width: min(100%, 560px); }
+    .gate-mark { color: var(--gold); font: 12px "DM Mono", monospace; letter-spacing: .18em; }
+    .gate h1 { margin: 16px 0 8px; font: 700 clamp(32px, 7vw, 58px)/1.35 var(--serif); }
+    .gate p { color: var(--muted); margin: 0 auto 28px; max-width: 410px; }
+    .seal {
+      position: relative; display: grid; place-items: center; width: 112px; height: 112px;
+      margin: 0 auto 22px; border: 1px solid rgba(230,199,122,.56); border-radius: 50%;
+      color: var(--gold); background: radial-gradient(circle, #38232c, #151017 70%);
+      box-shadow: 0 0 50px rgba(238,120,146,.16), inset 0 0 25px rgba(230,199,122,.08);
+      cursor: pointer; transition: transform .25s, box-shadow .25s;
+    }
+    .seal:hover { transform: scale(1.06); box-shadow: 0 0 64px rgba(238,120,146,.28); }
+    .seal span { font-size: 40px; }
+    .gate-note { color: var(--gold); font-size: 13px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between;
+      align-items: center; width: min(1100px, calc(100% - 40px)); margin: auto;
+      padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(14px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }
+    .brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); }
+    .top-link { color: var(--muted); text-decoration: none; font-size: 13px; }
+    .top-link:hover { color: var(--gold); }
+    main { width: min(1000px, calc(100% - 40px)); margin: auto; }
+    .hero {
+      position: relative; min-height: min(760px, 88vh); display: grid; align-content: center;
+      justify-items: center; text-align: center; padding: 80px 0 92px;
+    }
+    .hero::before {
+      content: ""; position: absolute; z-index: -1; width: min(90vw, 680px); aspect-ratio: 1;
+      border-radius: 50%; background: radial-gradient(circle, rgba(132,41,71,.22), rgba(132,41,71,.05) 42%, transparent 68%);
+      filter: blur(8px); animation: breathe 6s ease-in-out infinite;
+    }
+    .eyebrow {
+      display: inline-flex; gap: 9px; align-items: center; color: var(--gold);
+      border: 1px solid var(--line); border-radius: 99px; padding: 5px 15px;
+      background: rgba(230,199,122,.045); font-size: 12px; letter-spacing: .02em;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); box-shadow: 0 0 13px var(--rose); animation: blink 1.5s infinite; }
+    h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      max-width: 820px; margin: 23px 0 12px; font: 700 clamp(46px, 9.5vw, 94px)/1.2 var(--serif);
+      background: linear-gradient(145deg, #fff5dc 10%, #e8c879 50%, #d78a9e 90%);
+      -webkit-background-clip: text; color: transparent; text-shadow: 0 12px 60px rgba(230,199,122,.1);
+    }
+    .hero-copy { max-width: 540px; margin-bottom: 28px; color: #d3c8d1; font-size: clamp(15px, 2.4vw, 19px); }
+    .actions { display: flex; gap: 11px; flex-wrap: wrap; justify-content: center; }
+    .button {
+      border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,.045);
+      color: var(--ink); padding: 11px 22px; cursor: pointer; transition: .25s ease; text-decoration: none;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(230,199,122,.6); }
+    .button.primary { color: #21151b; font-weight: 700; border: 0; background: linear-gradient(120deg, #edce83, #dba3a9); box-shadow: 0 9px 28px rgba(230,199,122,.18); }
+    .scroll-hint { position: absolute; bottom: 28px; color: #a79aa5; font-size: 12px; }
+    .scroll-hint span { display: block; color: var(--gold); font-size: 20px; animation: bob 1.8s infinite; }
+    .section { padding: 66px 0; }
+    .section-heading { max-width: 620px; margin: 0 auto 30px; text-align: center; }
+    .kicker { color: var(--rose); font-size: 12px; letter-spacing: .08em; }
+    .section-heading h2 { margin: 5px 0 8px; font: 700 clamp(32px, 6vw, 52px)/1.35 var(--serif); }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .glass {
+      border: 1px solid var(--line); border-radius: 24px; background: var(--panel);
+      box-shadow: 0 22px 65px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
+      backdrop-filter: blur(14px);
+    }
+    .vitals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 720px; margin: -4px auto 0; }
+    .vital { padding: 18px 12px; text-align: center; }
+    .vital strong { display: block; color: var(--gold); font: 500 24px "DM Mono", monospace; }
+    .vital span { color: var(--muted); font-size: 12px; }
+    .heart-card { padding: clamp(22px, 5vw, 48px); text-align: center; }
+    .heart-art { position: relative; width: 180px; height: 170px; margin: 4px auto 16px; display: grid; place-items: center; }
+    .heart-art::before { content: "♡"; color: #ed7892; font: 170px/1 var(--serif); text-shadow: 0 0 22px #ed789255, 0 0 75px #ed789233; animation: heart 1.15s ease-in-out infinite; }
+    .heart-ring { position: absolute; inset: 12px; border: 1px solid rgba(238,120,146,.22); border-radius: 50%; animation: ripple 2.3s ease-out infinite; }
+    .heart-card strong { color: var(--gold); }
+    .heart-reading { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .reason {
+      padding: 22px; text-align: right; color: var(--ink); cursor: pointer;
+      transition: transform .25s, border-color .25s;
+    }
+    .reason:hover, .reason.active { transform: translateY(-4px); border-color: rgba(238,120,146,.55); }
+    .reason .num { color: var(--gold); font: 12px "DM Mono", monospace; }
+    .reason h3 { margin: 9px 0 6px; font-size: 17px; }
+    .reason p { margin: 0; color: var(--muted); font-size: 13px; }
+    .letter-wrap { max-width: 720px; margin: auto; }
+    .letter-closed { padding: 34px 20px; text-align: center; }
+    .wax { display: grid; place-items: center; width: 75px; height: 75px; margin: 0 auto 12px; border-radius: 50%; color: #ffe2aa; font: 32px var(--serif); background: radial-gradient(circle at 34% 30%, #e98894, #8b344e 72%); box-shadow: 0 8px 28px #0008, inset 0 2px 6px #ffffff55; }
+    .letter-closed p { color: var(--muted); font-size: 13px; }
+    .letter-open { display: none; padding: clamp(24px, 6vw, 52px); }
+    .letter-open.show { display: block; animation: rise .6s ease both; }
+    .letter-open p { margin-bottom: 17px; color: #f1e7dd; font: 400 clamp(20px, 4vw, 25px)/2 var(--serif); }
+    .signature { color: var(--gold) !important; text-align: left; }
+    .candle-card { padding: 34px 22px; text-align: center; }
+    .cake { font-size: 72px; line-height: 1.4; filter: drop-shadow(0 10px 24px #d68a9b33); animation: bob 3s ease-in-out infinite; }
+    .wish { min-height: 29px; margin: 9px 0 20px; color: var(--gold); }
+    .verdict { max-width: 650px; margin: auto; text-align: center; }
+    .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0; }
+    .choice { border-radius: 99px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 10px 17px; cursor: pointer; }
+    .choice:hover, .choice.selected { border-color: var(--gold); color: var(--gold); background: rgba(230,199,122,.08); }
+    .result { min-height: 31px; color: var(--gold); font: 22px var(--serif); }
+    footer { margin-top: 32px; border-top: 1px solid rgba(255,255,255,.08); padding: 30px 0 45px; text-align: center; color: #8d828d; font-size: 12px; }
+    footer span { color: var(--rose); }
+    .toast { position: fixed; z-index: 25; left: 50%; bottom: 25px; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; background: #211923; border: 1px solid var(--line); border-radius: 99px; color: var(--gold); font-size: 13px; pointer-events: none; transition: .3s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes breathe { 50% { transform: scale(1.08); opacity: .7; } }
+    @keyframes blink { 50% { opacity: .4; } }
+    @keyframes bob { 50% { transform: translateY(7px); } }
+    @keyframes heart { 0%,100% { transform: scale(1); } 14% { transform: scale(1.1); } 28% { transform: scale(1); } 42% { transform: scale(1.07); } }
+    @keyframes ripple { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(1.55); opacity: 0; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 680px) {
+      .cards { grid-template-columns: 1fr; }
+      .section { padding: 48px 0; }
+      .hero { min-height: 82vh; }
+      .topbar, main { width: calc(100% - 30px); }
+      .vitals { gap: 7px; }
+      .vital { padding: 13px 5px; }
+      .vital strong { font-size: 19px; }
+      .brand { font-size: 11px; }
+      .top-link { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <div class="gate" id="gate">
+    <div class="gate-inner">
+      <div class="gate-mark">RGH · BIRTHDAY FILE Nº 01</div>
+      <div class="seal" aria-hidden="true"><span>ر</span></div>
+      <h1>ملفّ صغير لشخص<br>استثنائي جدًا</h1>
+      <p>وصلت للدكتورة رغد رسالة سرّية… جاهزة تفتحيها؟</p>
+      <button class="button primary" id="open-gift">افتحي هديتك ✨</button>
+      <div class="gate-note" style="margin-top:14px">مصمّمة بكل الحب، مخصوص ليومك</div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="العودة للبداية"><span class="brand-icon">✦</span> ملفّ رغد الخاص</a>
+    <a class="top-link" href="#letter">رسالة لكِ <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> تقرير عيد ميلاد استثنائي · حالة بهجة مؤكّدة</div>
+      <h1>كل سنة وإنتِ<br>أجمل لغز يا رغد</h1>
+      <p class="hero-copy">حتى لو الأيام جرت بينا، يومك ما ينفعش يعدّي عادي… النهارده الدنيا كلها بتحتفل بوجودك.</p>
+      <div class="actions">
+        <a class="button primary" href="#heart">ابدئي التقرير ↓</a>
+        <button class="button" id="surprise-top">مفاجأة صغيرة ✨</button>
+      </div>
+      <div class="scroll-hint">كمّلي لتحت، في حاجات حلوة مستنياكي <span>⌄</span></div>
+    </section>
+
+    <section class="vitals reveal" aria-label="مؤشرات الحالة">
+      <div class="vital glass"><strong>∞</strong><span>جرعة محبة</span></div>
+      <div class="vital glass"><strong>100%</strong><span>استحقاق للفرح</span></div>
+      <div class="vital glass"><strong>1/1</strong><span>نسخة لا تتكرر</span></div>
+    </section>
+
+    <section class="section reveal" id="heart">
+      <div class="section-heading">
+        <div class="kicker">01 — تخطيط المشاعر</div>
+        <h2>القلب عامل إيه؟</h2>
+        <p>التشخيص المبدئي: فرحة كبيرة عشان عيد ميلادك… ونبض بيزيد كل ما نفتكرك.</p>
+      </div>
+      <div class="heart-card glass">
+        <div class="heart-art" aria-hidden="true"><span class="heart-ring"></span></div>
+        <div class="heart-reading">النبض الحالي <strong id="bpm">72</strong> نبضة / دقيقة</div>
+        <button class="button" id="heart-button">اضغطي هنا لقياس النبض 💗</button>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-heading">
+        <div class="kicker">02 — تقرير الطبيب</div>
+        <h2>أسباب الحالة السعيدة</h2>
+        <p>بعد الفحص الدقيق، ظهرت النتائج التالية… وكل نتيجة أحلى من اللي قبلها.</p>
+      </div>
+      <div class="cards">
+        <button class="reason glass" type="button"><span class="num">01 / السبب الأول</span><h3>ضحكتك المعدية</h3><p>بتحوّل أي يوم عادي لحكاية حلوة.</p></button>
+        <button class="reason glass" type="button"><span class="num">02 / السبب الثاني</span><h3>قلبك الطيب</h3><p>مساحتك في قلوب اللي حواليكي أكبر مما تتخيلي.</p></button>
+        <button class="reason glass" type="button"><span class="num">03 / السبب الثالث</span><h3>إنك إنتِ</h3><p>وده لوحده سبب كفاية للاحتفال كل يوم.</p></button>
+      </div>
+    </section>
+
+    <section class="section reveal" id="letter">
+      <div class="section-heading">
+        <div class="kicker">03 — رسالة سرّية</div>
+        <h2>ظرف مختوم باسمك</h2>
+        <p>افتحيه براحتك… الكلام ده معمول عشانك إنتِ.</p>
+      </div>
+      <div class="letter-wrap">
+        <div class="letter-closed glass" id="letter-closed">
+          <div class="wax" aria-hidden="true">ر</div>
+          <p>رسالة دافئة وصلت للدكتورة رغد</p>
+          <button class="button primary" id="open-letter">افتحي الظرف 💌</button>
+        </div>
+        <article class="letter-open glass" id="letter-open" aria-live="polite">
+          <p>يا رغد، كل سنة وإنتِ طيبة وبخير وسعادة. يا رب سنتك الجديدة تكون أخفّ على قلبك، وأوسع لأحلامك، ومليانة لحظات صغيرة تفرّحك من غير ميعاد.</p>
+          <p>أتمنى لكِ أيامًا تشبه روحك الجميلة، ونجاحات تليق بتعبك، وناسًا يحبّوكي بصدق ويقدّروا وجودك. خدي النهارده إجازة من كل حاجة… إلا الدلع والكيكة طبعًا!</p>
+          <p>عيد ميلاد سعيد يا أجمل دكتورة وألطف رغد. وجودك فرق حلو في الدنيا. 🤍</p>
+          <p class="signature">بكل الحب،<br>حدّ بيحب يشوفك مبسوطة ✨</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-heading">
+        <div class="kicker">04 — لحظة أمنية</div>
+        <h2>اطفي الشمعة وتمنّي</h2>
+        <p>خدي نفس عميق… اختاري أمنية حلوة، وسيبي الباقي على السنة الجديدة.</p>
+      </div>
+      <div class="candle-card glass">
+        <div class="cake" id="cake" aria-hidden="true">🎂</div>
+        <div class="wish" id="wish">أمنيتك مستنياكي…</div>
+        <button class="button primary" id="blow-candle">نفخت الشمعة ✨</button>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-heading">
+        <div class="kicker">05 — الخلاصة الطبية</div>
+        <h2>إيه روشتة السنة الجديدة؟</h2>
+        <p>اختاري العلاج المناسب، مع العلم إن كل الاختيارات فعّالة جدًا.</p>
+      </div>
+      <div class="verdict">
+        <div class="choices" role="group" aria-label="اختاري روشتة السنة الجديدة">
+          <button class="choice" type="button">سفر ومغامرات ✈️</button>
+          <button class="choice" type="button">راحة ودلع 🛁</button>
+          <button class="choice" type="button">نجاح وتحقيق أحلام 🌟</button>
+          <button class="choice" type="button">ضحك وناس بتحبيهم 💛</button>
+        </div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <button class="button" id="copy-wish">انسخي أمنية حلوة 📋</button>
+      </div>
+    </section>
+  </main>
+  <footer>تم إعداد هذا الملفّ بحبّ كبير، لمناسبة شخص يستحقّ كلّ الأشياء الحلوة <span>♥</span><br>كل سنة وإنتِ طيبة يا رغد</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const toast = (message) => {
+      const el = $("#toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
+    };
+
+    $("#open-gift").addEventListener("click", () => {
+      $("#gate").classList.add("closed");
+      document.body.classList.add("opened");
+      setTimeout(() => $("#home").scrollIntoView({ behavior: "smooth" }), 250);
+      burst();
+    });
+    $("#surprise-top").addEventListener("click", () => {
+      burst();
+      toast("المفاجأة الحقيقية إنك موجودة في الدنيا ✨");
+    });
+
+    const readings = [72, 88, 96, 110, 125];
+    let readingIndex = 0;
+    $("#heart-button").addEventListener("click", () => {
+      readingIndex = (readingIndex + 1) % readings.length;
+      $("#bpm").textContent = readings[readingIndex];
+      if (readingIndex === readings.length - 1) toast("التشخيص: فرحة زيادة عن اللزوم! 💗");
+    });
+
+    document.querySelectorAll(".reason").forEach((card) => {
+      card.addEventListener("click", () => card.classList.toggle("active"));
+    });
+    $("#open-letter").addEventListener("click", () => {
+      $("#letter-closed").hidden = true;
+      $("#letter-open").classList.add("show");
+    });
+
+    let candleBlown = false;
+    $("#blow-candle").addEventListener("click", (event) => {
+      if (candleBlown) {
+        toast("الأمنية اتحفظت في ملف السنة الجديدة 💫");
+        return;
+      }
+      candleBlown = true;
+      $("#cake").textContent = "🍰";
+      $("#wish").textContent = "يا رب كل أمنياتك الحلوة تلاقي طريقها ليكي 🤍";
+      event.currentTarget.textContent = "أمنيتك وصلت 💫";
+      burst();
+    });
+
+    const prescriptions = [
+      "الروشتة: جرعة مضاعفة من كل اللي بتحبيه ✨",
+      "الروشتة: راحة بال، ضحكة من القلب، وكيكة زيادة 🍰",
+      "الروشتة: أحلام كبيرة… وخطوات واثقة كل يوم 🌟",
+      "الروشتة: ناس حلوة حواليكي وذكريات تفضل تضحّكك 💛"
+    ];
+    document.querySelectorAll(".choice").forEach((button, index) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".choice").forEach((item) => item.classList.remove("selected"));
+        button.classList.add("selected");
+        $("#result").textContent = prescriptions[index];
+      });
+    });
+    $("#copy-wish").addEventListener("click", async () => {
+      const message = "كل سنة وإنتِ طيبة يا رغد! يا رب سنتك الجديدة تكون مليانة فرح وراحة بال وتحقيق لكل أحلامك 🤍✨";
+      try {
+        await navigator.clipboard.writeText(message);
+        toast("اتنسخت الأمنية! ابعتيها لنفسك أو لحد بتحبيه 💌");
+      } catch {
+        toast("كل سنة وإنتِ طيبة يا رغد! 🤍");
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach((section) => observer.observe(section));
+
+    const canvas = $("#confetti");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    function burst() {
+      const x = window.innerWidth * (.2 + Math.random() * .6);
+      const y = window.innerHeight * (.12 + Math.random() * .3);
+      const colors = ["#e6c77a", "#ee7892", "#fff0cb", "#b984a8"];
+      for (let i = 0; i < 75; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+        pieces.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 65 + Math.random() * 45, color: colors[i % colors.length], size: 2 + Math.random() * 3 });
+      }
+    }
+    function animate() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      pieces = pieces.filter((piece) => piece.life > 0);
+      pieces.forEach((piece) => {
+        piece.x += piece.vx; piece.y += piece.vy; piece.vy += .045; piece.life--;
+        ctx.globalAlpha = Math.min(1, piece.life / 18);
+        ctx.fillStyle = piece.color;
+        ctx.fillRect(piece.x, piece.y, piece.size, piece.size * 1.5);
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
